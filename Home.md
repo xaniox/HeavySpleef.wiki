@@ -1,1 +1,2 @@
-Welcome to the HeavySpleef wiki!
+Please check out the documentation on BukkitDev:
+http://dev.bukkit.org/server-mods/heavyspleef/pages/documentation/
