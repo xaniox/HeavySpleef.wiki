@@ -8,9 +8,9 @@ author | No | Uniquely defines the author of this add-on |
 main | Yes | Defines the path to your class that extends the BasicAddOn | This string's format is a fully qualified Java class
 i18n | No | Defines the load policy for language files: dynamic or resource
 contributors | No | Defines additional contributors which were involved in the creation of the add-on 
-commandClasses | No | Defines a list of fully qualified classes where commands should be registered |  Classes for commands can also be registered programmatically by calling `getCommandManager().registerSpleefCommand(<Class>, this);`
-flags | No | Defines a list of flag classes | Flag classes can also be registered programmatically by calling `getFlagRegistry().registerFlag(<Class>, this);`
-extensions | No | Defines a list of extension classes | Extension classes can also be registered programmatically by calling 'getExtensionRegistry().registerExtension(<Class>, this);'
+commandClasses | No | Defines a list of fully qualified classes where commands should be registered |  Classes for commands can also be registered programmatically
+flags | No | Defines a list of flag classes | Flag classes can also be registered programmatically
+extensions | No | Defines a list of extension classes | Extension classes can also be registered programmatically
 
 Example:
 
