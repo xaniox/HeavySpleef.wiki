@@ -148,6 +148,7 @@ public void onGameWin(PlayerWinGameEvent event) {
 If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound the a specific event, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag is applied.
 
 > For more information which methods can be overriden when creating a flag, please head to the [javadocs](#)
+> When you add commands in the flag class, make sure they are static. Furthermore command methods in flags do not need to be registered, instead set the hasCommands parameter in the @Flag to true.
 
 ## Extensions
 
