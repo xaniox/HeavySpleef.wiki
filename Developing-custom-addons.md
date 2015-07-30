@@ -153,7 +153,7 @@ If your flag requires to listen to Bukkit events, you can annotate your flag cla
 
 ## Extensions
 
-Extensions differentiate from flags that they are basically existing in the phsyical Minecraft world. An example for an extension is the LobbyWall which consists of a row of signs in the world.
+Extensions differentiate from flags in the way that they are basically exist in the phsyical Minecraft world. An example for an extension is the LobbyWall which consists of a row of signs in the world.
 
 The creation of an extension is very similar to a flag. But code says more than 1000's of words:
 
