@@ -22,7 +22,7 @@ In order to develop with HeavySpleef you will need to add it as a dependency. If
   <dependency>
     <groupId>de.matzefratze123</groupId>
     <artifactId>heavyspleef-api</artifactId>
-    <version>2.0</version>
+    <version>LATEST</version>
     <scope>provided</scope>
   </dependency>
 </dependencies>
