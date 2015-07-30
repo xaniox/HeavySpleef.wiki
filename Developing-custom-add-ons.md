@@ -150,3 +150,11 @@ If your flag requires to listen to Bukkit events, you can annotate your flag cla
 > For more information which methods can be overriden when creating a flag, please head to the [javadocs](#)
 
 ## Extensions
+
+Extensions differentiate from flags that they are basically existing in the phsyical Minecraft world. An example for an extension is the LobbyWall which consists of a row of signs in the world.
+
+The creation of an extension is very similar to a flag. But code says more than 1000's of words:
+
+```
+@Extension(name = ""
+```
