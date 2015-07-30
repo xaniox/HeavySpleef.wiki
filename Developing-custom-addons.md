@@ -151,12 +151,43 @@ If your flag requires to listen to Bukkit events, you can annotate your flag cla
 
 > If you add commands in the flag class, make sure they are static. Furthermore command methods in flags do not need to be registered, instead set the hasCommands parameter in the @Flag to true.
 
+Finally you need to register your flag. You can do this by declaring the flag in your addon.yml or alternatively you may register the flag programmatically. If you choose the first way head to [this section](https://github.com/matzefratze123/HeavySpleef/wiki/Addon-YAML) for further details.
+If you choose to add the flag programmatically use this code snippet in your enable()
+
+`getFlagRegistry().registerFlag(YourClass, this);`
+
 ## Extensions
 
 Extensions differentiate from flags in the way that they basically exist in the phsyical Minecraft world. An example for an extension is the LobbyWall which consists of a row of signs in the world.
 
-The creation of an extension is very similar to a flag. But code says more than words:
+The creation of an extension is very similar to a flag. Instead an extension extends the GameExtension class and is annotated with @Extension where an internal name for your extension will be provided.
+
+Adding and removal of the extension must be handled by yourself, e.g. you probably have to create custom commands for adding and removing an extension. Make sure to set the hasCommands parameter for the @Extension annotation to true if you define command methods inside the extension class.
+Access to the HeavySpleef instance and to the game this Extension operates on may be granted by using `getHeavySpleef()` and `getGame()`
+
+This is a skeleton for an extension class:
 
 ```
-@Extension(name = ""
+//Name is for internal use only
+@Extension(name = "example-extension", hasCommands = true)
+public class ExampleExtension extends GameExtension {
+    
+    //Static command methods for extension adding/removal go here
+
+    @Subscribe
+    public void onGameStateChange(GameStateChangeEvent event) {
+        //Do something here
+    }
+ 
+}
 ```
+
+Registering extensions is almost the same as it is for flags. Either define the class in your addon.yml or add it programatically via:
+
+`getExtensionRegistry().registerExtension(YourClass, this);`
+
+## Examples
+
+For a full add-on sample visit the example project over [here](#)
+
+If you have question regarding the development of add-ons feel free to ask them at our [development section](http://dev.bukkit.org/bukkit-plugins/heavyspleef/forum/add-ons/development/) at the HeavySpleef forum.
