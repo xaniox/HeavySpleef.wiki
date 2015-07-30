@@ -1,7 +1,7 @@
 When HeavySpleef is loading your add-on it requires some basic information about your add-on. These attributes are declared in the addon.yml which is located in the base source folder of your project. The table below covers all attributes which are available for use in an addon.yml.
 
 Attribute | Required? | Description | Notes
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 name | Yes | Defines the name of your add-on | This name also shows up in server logs and by using /spleef add-on list
 version | Yes | The current version of your add-on | This string is being increased when you are updating your add-on
 author | No | Uniquely defines the author of this add-on |
