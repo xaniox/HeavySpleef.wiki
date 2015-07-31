@@ -188,6 +188,12 @@ Registering extensions is almost the same as it is for flags. Either define the 
 
 ## Examples
 
-For a full add-on sample visit the example project over [here](#)
+For a full add-on sample visit the example project:<br>
+https://github.com/matzefratze123/heavyspleef-example-addon
 
+For more examples you can also have a look at the official HeavySpleef add-ons:<br>
+https://github.com/matzefratze123/HeavySpleef/tree/master/addons
+<br>
+<br>
+<br>
 If you have question regarding the development of add-ons feel free to ask them at our [development section](http://dev.bukkit.org/bukkit-plugins/heavyspleef/forum/add-ons/development/) at the HeavySpleef forum.
