@@ -120,6 +120,9 @@ Every flag class must be annotated with @Flag, which provides basic information 
 @Flag(name = "winner-message")
 public class FlagWinnerMessage extends StringFlag {
     
+    /* Mandatory empty constructor */
+    public FlagWinnerMessage() {}
+
     @Override
     public void getDescription(List<String> description) {
 
@@ -127,6 +130,8 @@ public class FlagWinnerMessage extends StringFlag {
 
 }
 ```
+
+> Tip: Your flag should always provide an empty constructor since it is instantiated by reflection on flag add and deserialization / database loading
 
 Now let's move on to the content of the flag. As we are defining a winner message in this example we want to listen for an event which occurs when a Spleef game ends and there are winners. HeavySpleef implements its own event system which is similar to Bukkit's.
 
@@ -147,7 +152,7 @@ public void onGameWin(PlayerWinGameEvent event) {
 
 If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound the a specific event, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag is applied.
 
-> For more information which methods can be overriden when creating a flag, please head to the [javadocs](#
+> For more information which methods can be overriden when creating a flag, please head to the [javadocs](#)
 
 > If you add commands in the flag class, make sure they are static. Furthermore command methods in flags do not need to be registered, instead set the hasCommands parameter in the @Flag to true.
 
@@ -199,6 +204,36 @@ public class ExampleExtension extends GameExtension {
 Registering extensions is almost the same as it is for flags. Either define the class in your addon.yml or add it programatically via:
 
 `getExtensionRegistry().registerExtension(YourClass, this);`
+
+## Internationalization / Multi-Language Support
+
+HeavySpleef provides a super easy to use API for handling multi-language support in your add-on. All you have to do is to create files in the following format as a resource:<br>
+`locale_<langugage-code>_<country-code>.yml`
+
+For example this would be a resource file for an English language file:<br>
+`locale_en_US.yml`
+
+Or for German:<br>
+`locale_de_DE.yml`
+
+A language resource file might look like this:<br>
+```
+some-message-key: 'This is the first message.'
+another-message-key: 'This is another message!'
+message-with-variable: 'Another great message from $[player]'
+```
+
+You can use color codes prefixed with `&` in your language file.<br>
+Access to messages is granted via `I18N#getString(String)` or `I18N#getVarString(String)`. The var-string method has the benefit to replace variables declared in the message by a value.
+
+Getting the last message of the example resource file located above would be:<br>
+```
+getI18n().getVarString("message-with-variable")
+    .setVariable("player", "Foo")
+    .toString();
+```
+
+This returns the above message with `$[player]` replaced by `Foo`. Access to your add-on i18n is granted by the add-on itself calling `BasicAddOn#getI18n()` or in a flag via `AbstractFlag#getI18N()`
 
 ## Examples
 
