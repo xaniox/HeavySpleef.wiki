@@ -150,7 +150,13 @@ public void onGameWin(PlayerWinGameEvent event) {
 
 > For a list of all available events head to the [javadocs](#)
 
-If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound the a specific event, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag is applied.
+If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound to a certain game, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag is applied. This means that you have to check if the Bukkit event that is fired really pertains to the flag's game.
+
+> You can get an instance of the game by adding a field like this to your flag class:
+> ```
+@Inject
+private Game game;
+> ```
 
 > For more information which methods can be overriden when creating a flag, please head to the [javadocs](#)
 
