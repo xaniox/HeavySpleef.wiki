@@ -165,6 +165,8 @@ The creation of an extension is very similar to a flag. Instead an extension ext
 Adding and removal of the extension must be handled by yourself, e.g. you probably have to create custom commands for adding and removing an extension. Make sure to set the hasCommands parameter for the @Extension annotation to true if you define command methods inside the extension class.
 Access to the HeavySpleef instance and to the game this Extension operates on may be granted by using `getHeavySpleef()` and `getGame()`
 
+As there are no presets for Extensions available, serialization and deserialization have to be handled by yourself. Because of that you have to override the GameExtension#marshal(Element) and the GameExtension#unmarshal(Element) methods.
+
 This is a skeleton for an extension class:
 
 ```
@@ -174,6 +176,18 @@ public class ExampleExtension extends GameExtension {
     
     //Static command methods for extension adding/removal go here
 
+    @Override
+    public void marshal(Element element) {
+        //Serialize all necessary attributes for your extension here
+    }
+
+    @Override
+    public void unmarshal(Element element) {
+        //And vice-versa deserialize them from here and assign deserialized
+        //values to your extension's fields
+    }
+    
+    //Listening for a GameStateChangeEvent here
     @Subscribe
     public void onGameStateChange(GameStateChangeEvent event) {
         //Do something here
