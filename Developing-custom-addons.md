@@ -12,7 +12,7 @@ In order to develop with HeavySpleef you will need to add it as a dependency. If
 <repositories>
   <repository>
     <id>matzes-repo</id>
-    <url>http://matzefratze123.de/artifactory/release/</url>
+    <url>http://repo.xaniox.de/artifactory/release/</url>
   </repository>
 </repositories>
 ```
@@ -22,7 +22,7 @@ In order to develop with HeavySpleef you will need to add it as a dependency. If
   <dependency>
     <groupId>de.matzefratze123</groupId>
     <artifactId>heavyspleef-api</artifactId>
-    <version>2.1</version>
+    <version>2.2</version>
     <scope>provided</scope>
   </dependency>
 </dependencies>
@@ -58,12 +58,12 @@ The next thing you want to do is to add an addon.yml description file to your ad
 ```
 name: ExampleAddon
 version: 1.0
-author: matzefratze123
+author: xaniox
 
 main: com.example.addon.ExampleAddon
 ```
 
-For a detailed description and a table of attributes that can be declared in the addon.yml visit the site over [here](https://github.com/matzefratze123/HeavySpleef/wiki/Addon-YAML).
+For a detailed description and a table of attributes that can be declared in the addon.yml visit the site over [here](https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML).
 
 That's all for now! Compile the code, put the generated jar into the plugins/HeavySpleef/addons folder and HeavySpleef will load your add-on.
 
@@ -162,7 +162,7 @@ private Game game;
 
 > If you add commands in the flag class, make sure they are static. Furthermore command methods in flags do not need to be registered, instead set the hasCommands parameter in the @Flag to true.
 
-Finally you need to register your flag. You can do this by declaring the flag in your addon.yml or alternatively you may register the flag programmatically. If you choose the first way head to [this section](https://github.com/matzefratze123/HeavySpleef/wiki/Addon-YAML) for further details.
+Finally you need to register your flag. You can do this by declaring the flag in your addon.yml or alternatively you may register the flag programmatically. If you choose the first way head to [this section](https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML) for further details.
 If you choose to add the flag programmatically use this code snippet in your enable()
 
 `getFlagRegistry().registerFlag(YourClass, this);`
@@ -244,10 +244,10 @@ This returns the above message with `$[player]` replaced by `Foo`. Access to you
 ## Examples
 
 For a full add-on sample visit the example project:<br>
-https://github.com/matzefratze123/heavyspleef-example-addon
+https://github.com/xaniox/heavyspleef-example-addon
 
 For more examples you can also have a look at the official HeavySpleef add-ons:<br>
-https://github.com/matzefratze123/HeavySpleef/tree/master/addons
+https://github.com/xaniox/HeavySpleef/tree/master/addons
 <br>
 <br>
 <br>
