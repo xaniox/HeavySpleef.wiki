@@ -17,7 +17,7 @@ Example:
 ```
 name: ExampleAddon
 version: 1.0
-author: matzefratze123
+author: xaniox
 contributors: [TheOnlyRealTGS, Way]
 i18n: dynamic
 
