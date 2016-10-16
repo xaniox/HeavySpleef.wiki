@@ -1,12 +1,12 @@
 Add-ons extend the functionality of HeavySpleef and allow the server owner to install custom content for HeavySpleef. This documentation should help you to get started with the add-on development.
 
-This part covers the creation of a basic add-on which just prints out a message on HeavySpleef start.
+This part covers the creation of a basic add-on which just prints out a message when HeavySpleef is starting.
 
 ## Creating Your First Basic Add-on
 
 ### Setup
 
-In order to develop with HeavySpleef you will need to add it as a dependency. If you are using Maven, please add the following repository and dependency to your pom.xml:
+To get started you have to add HeavySpleef as a dependency. If you are using Maven (which is highly recommended), please add the following repository and dependency to your pom.xml:
 
 ```
 <repositories>
@@ -20,26 +20,26 @@ In order to develop with HeavySpleef you will need to add it as a dependency. If
 ```
 <dependencies>
   <dependency>
-    <groupId>de.matzefratze123</groupId>
+    <groupId>de.xaniox</groupId>
     <artifactId>heavyspleef-api</artifactId>
-    <version>2.2</version>
+    <version>2.4.1</version>
     <scope>provided</scope>
   </dependency>
 </dependencies>
 ```
 
-In case you are not using Maven, make sure to add the latest release version accessible from [here](http://dev.bukkit.org/bukkit-plugins/heavyspleef/files/) to your project's build path if you are using Eclipse. Adding jars to the classpath of a project may differ from IDE to IDE.
+In case you aren't using Maven, make sure to add the latest release version accessible from [here](http://dev.bukkit.org/bukkit-plugins/heavyspleef/files/) to your project's build path if you are using Eclipse. Adding jars to the classpath of your project may differ from IDE to IDE.
 
 After you added HeavySpleef as a dependency we can continue with the next section.
 
 ### Extending The BasicAddon Class
 
-The structure of an add-on is very similar to writing Bukkit plugins. Create a class and let it extend the BasicAddon class. This might look like this:
+The structure of an add-on is very similar to a Bukkit plugin. Create a class and let it extend the BasicAddon class. This might look like this:
 
 ```
 package com.example.addon;
 
-import de.matzefratze123.heavyspleef.addon.java.BasicAddOn;
+import de.xaniox.heavyspleef.addon.java.BasicAddOn;
 
 public class ExampleAddon extends BasicAddOn {
     
@@ -51,9 +51,9 @@ public class ExampleAddon extends BasicAddOn {
 }
 ```
 
-The BasicAddon#enable() method will be called when your add-on is being enabled. Please note, that add-ons might be enabled when HeavySpleef is already running as the server owner can disable/enable add-ons so please keep that in mind when writing the add-on.
+The BasicAddon#enable() method will be called when your add-on is being enabled. Please note, that your enable() method may be called at any time while the server running if the admin decides to disable/enable your add-on dynamically via a command.
 
-The next thing you want to do is to add an addon.yml description file to your add-on. As you create a plugin.yml for your Bukkit plugin, the addon.yml operates for add-ons and is placed into the source folder of your add-on (For Maven in the resources folder). A basic addon.yml can look like this:
+The next thing you want to do is to add an addon.yml description file to your add-on. Similar to creating a plugin.yml for your Bukkit plugin, the addon.yml is the replacement for add-ons and is placed into the source folder of your add-on (For Maven in the resources folder). A basic addon.yml may look like this:
 
 ```
 name: ExampleAddon
@@ -63,7 +63,7 @@ author: xaniox
 main: com.example.addon.ExampleAddon
 ```
 
-For a detailed description and a table of attributes that can be declared in the addon.yml visit the site over [here](https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML).
+For a detailed attribute reference that may be declared in the addon.yml visit the documentation [https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML](https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML).
 
 That's all for now! Compile the code, put the generated jar into the plugins/HeavySpleef/addons folder and HeavySpleef will load your add-on.
 
@@ -74,20 +74,20 @@ Adding a Spleef command is really easy. After creating a class for your command,
 ```
 package com.example.addon;
 
-import de.matzefratze123.heavyspleef.commands.base.*;
+import de.xaniox.heavyspleef.commands.base.*;
 
 public class ExampleCommand {
 
     @Command(name = "example", usage = "/spleef example", 
              description = "A nice example command!", permission = "heavyspleef.example"
     public void onExampleCommand(CommandContext context, HeavySpleef heavySpleef, ExampleAddon addon) {
-         context.getSender().sendMessage("You have executed the example command!");
+         context.getSender().sendMessage("You executed the example command!");
     }
 
 }
 ```
 
-This method must be registered at the CommandManagerAccess:
+This method must be registered at the CommandManagerAccess interface:
 
 ```
 @Override
@@ -100,7 +100,7 @@ public void enable() {
 
 Adding a custom flag is a bit more complicated than adding a command. Flags basically small extensions which can be applied to a single game. There is for instance a flag that rewards players on win for reaching a certain place. A flag often stores a single value to operate.
 
-After creating a new class you can decide between diffent data type presets:
+After creating a new class you can decide between different data type presets:
 * BaseFlag (No datatype)
 * BooleanFlag
 * IntegerFlag
@@ -114,7 +114,7 @@ After creating a new class you can decide between diffent data type presets:
 
 Choose one of them or create an own implementation of the datatype you need by extending the raw AbstractFlag class.
 
-Every flag class must be annotated with @Flag, which provides basic information about the flag itself. A basic skeleton can look like this:
+Every flag class must be annotated with @Flag, which provides basic information about the flag itself. A basic skeleton class can look like this:
 
 ```
 @Flag(name = "winner-message")
@@ -131,9 +131,9 @@ public class FlagWinnerMessage extends StringFlag {
 }
 ```
 
-> Tip: Your flag should always provide an empty constructor since it is instantiated by reflection on flag add and deserialization / database loading
+> Tip: Your flag should always provide an empty constructor since it is instantiated by reflection when it is added to a game or deserialized on HeavySpleef load.
 
-Now let's move on to the content of the flag. As we are defining a winner message in this example we want to listen for an event which occurs when a Spleef game ends and there are winners. HeavySpleef implements its own event system which is similar to Bukkit's.
+Now let's move on to the content of the flag. As we are defining a winner message in this example we want to listen for an event which occurs when a Spleef game ends. HeavySpleef implements its own event system which is similar to Bukkit's.
 
 Every event method must be annotated with @Subscribe and defines an event for the first parameter. In our case it looks like this:
 
@@ -150,9 +150,9 @@ public void onGameWin(PlayerWinGameEvent event) {
 
 > For a list of all available events head to the [javadocs](#)
 
-If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound to a certain game, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag is applied. This means that you have to check if the Bukkit event that is fired really pertains to the flag's game.
+If your flag requires to listen to Bukkit events, you can annotate your flag class with @BukkitListener. But please note that the **scope of Bukkit events is global**. While HeavySpleef events are bound to a certain game, a Bukkit listener method may be called twice or more often, depending on the amount of games where your flag has been applied. This means that you have to check if the Bukkit event that is fired really pertains to the flag's game.
 
-> You can get an instance of the game by adding a field like this to your flag class:
+> You can retrieve an instance of the game by adding a field like this to your flag class:
 > ```
 @Inject
 private Game game;
@@ -163,7 +163,7 @@ private Game game;
 > If you add commands in the flag class, make sure they are static. Furthermore command methods in flags do not need to be registered, instead set the hasCommands parameter in the @Flag to true.
 
 Finally you need to register your flag. You can do this by declaring the flag in your addon.yml or alternatively you may register the flag programmatically. If you choose the first way head to [this section](https://github.com/xaniox/HeavySpleef/wiki/Addon-YAML) for further details.
-If you choose to add the flag programmatically use this code snippet in your enable()
+If you choose to add the flag programmatically use this code snippet in your enable() method:
 
 `getFlagRegistry().registerFlag(YourClass, this);`
 
@@ -171,17 +171,17 @@ If you choose to add the flag programmatically use this code snippet in your ena
 
 Extensions differentiate from flags in the way that they basically exist in the phsyical Minecraft world. An example for an extension is the LobbyWall which consists of a row of signs in the world.
 
-The creation of an extension is very similar to a flag. Instead an extension extends the GameExtension class and is annotated with @Extension where an internal name for your extension will be provided.
+The creation of an extension is very similar to a flag. Instead an extension extends the GameExtension class and is annotated with @Extension which contains an internal name for your extension.
 
 Adding and removal of the extension must be handled by yourself, e.g. you probably have to create custom commands for adding and removing an extension. Make sure to set the hasCommands parameter for the @Extension annotation to true if you define command methods inside the extension class.
-Access to the HeavySpleef instance and to the game this Extension operates on may be granted by using `getHeavySpleef()` and `getGame()`
+Access to the HeavySpleef instance or to the game it is attached to may be granted by using `getHeavySpleef()` and `getGame()`.
 
-As there are no presets for Extensions available, serialization and deserialization have to be handled by yourself. Because of that you have to override the GameExtension#marshal(Element) and the GameExtension#unmarshal(Element) methods.
+As there are no presets for Extensions available, serialization and deserialization needs to be handled by yourself. This is done by overriding the GameExtension#marshal(Element) and the GameExtension#unmarshal(Element) methods.
 
-This is a skeleton for an extension class:
+This is a skeleton class for an extension:
 
 ```
-//Name is for internal use only
+//Name is for internal use only (serialization & deserialization)
 @Extension(name = "example-extension", hasCommands = true)
 public class ExampleExtension extends GameExtension {
     
@@ -207,7 +207,7 @@ public class ExampleExtension extends GameExtension {
 }
 ```
 
-Registering extensions is almost the same as it is for flags. Either define the class in your addon.yml or add it programatically via:
+Registering extensions is almost the same as it is for flags. Either define the class in your addon.yml or add it programmatically via:
 
 `getExtensionRegistry().registerExtension(YourClass, this);`
 
