@@ -1,4 +1,4 @@
-When HeavySpleef is loading your add-on it requires some basic information about your add-on. These attributes are declared in the addon.yml which is located in the base source folder of your project. The table below covers all attributes which are available for use in an addon.yml.
+When HeavySpleef is loading your add-on it requires some basic information. These attributes are declared in the addon.yml which is located in the base source folder of your project. The table below covers all attributes which are available for use in an addon.yml.
 
 Attribute | Required? | Description | Notes
 --- | --- | --- | ---
